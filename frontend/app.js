@@ -1,7 +1,7 @@
 // ===============================
 // WASHMATE NFSU - COMPLETE FRONTEND
 // ===============================
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "https://washmate-nfsu.onrender.com/api";
 
 // State
 let accessToken = localStorage.getItem("washwise_token") || null;
