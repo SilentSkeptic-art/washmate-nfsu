@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WashMate — NFSU Dharwad</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Top Branding Bar -->
+    <header class="top-bar">
+        <div class="brand">
+            <img
+                src="nfsu-logo.png.png"
+                alt="NFSU Dharwad Logo"
+                class="nfsu-logo"
+                onerror="this.style.display='none'"
+            />
+            <div>
+                <h1>WashMate</h1>
+                <p class="live-subtitle"><span class="live-dot"></span> Live · NFSU Dharwad Hostel Laundry</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button id="themeToggleBtn" class="btn-outline" type="button" title="Toggle Night Mode">🌙 Night</button>
+            <button id="soundToggleBtn" class="btn-outline" type="button" title="Toggle Sound">🔔 Sound On</button>
+            <button id="logoutBtn" class="btn-outline hidden" type="button">Logout</button>
+        </div>
+    </header>
+
+    <!-- AUTH SECTION (Interactive Login / Register) -->
+    <main id="authSection" class="container auth-wrapper">
+        <!-- Floating Clickable Soap Bubbles -->
+        <div class="bubble-bg" aria-hidden="true">
+            <span class="soap-bubble b1"></span>
+            <span class="soap-bubble b2"></span>
+            <span class="soap-bubble b3"></span>
+            <span class="soap-bubble b4"></span>
+            <span class="soap-bubble b5"></span>
+            <span class="soap-bubble b6"></span>
+        </div>
+
+        <div class="card auth-card">
+            <!-- Mini Interactive Mascot Washer with Shy Eyes -->
+            <div id="authMascot" class="auth-mascot" title="Hover or type to spin!">
+                <div class="mascot-eyes" aria-hidden="true">
+                    <span class="eye"><span class="pupil"></span></span>
+                    <span class="eye"><span class="pupil"></span></span>
+                </div>
+                <div class="mascot-drum">
+                    <div class="mascot-water"></div>
+                    <div class="mascot-clothes">
+                        <span class="mini-shirt"></span>
+                        <span class="mini-sock"></span>
+                    </div>
+                </div>
+                <span class="mascot-sparkle">✨</span>
+            </div>
+
+            <div class="tabs">
+                <button id="tabLogin" class="tab active" type="button">Login</button>
+                <button id="tabRegister" class="tab" type="button">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="form">
+                <h2>Welcome Back! 🧺</h2>
+                <p class="form-subtitle">Check M1 &amp; M2 live before walking down the stairs.</p>
+
+                <div class="input-group">
+                    <span class="input-icon">📧</span>
+                    <input type="email" id="loginEmail" placeholder="Student Email" required />
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="loginPassword" placeholder="Password" required />
+                    <button type="button" id="toggleLoginPw" class="pw-toggle" aria-label="Show password">👁️</button>
+                </div>
+
+                <button type="submit" class="btn-primary btn-bounce">Login to WashMate 🫧</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="form hidden">
+                <h2>Join WashMate 🫧</h2>
+                <p class="form-subtitle">No more guessing or waiting in the hostel corridor.</p>
+
+                <input type="text" id="regName" placeholder="Full Name" required />
+                <input type="text" id="regStudentId" placeholder="Student ID" required />
+                <input type="email" id="regEmail" placeholder="Student Email" required />
+                <input type="tel" id="regPhone" placeholder="Contact Number" required />
+
+                <!-- Hostel Quick-Switch Pills -->
+                <div class="hostel-picker">
+                    <label class="picker-label">Select Your Hostel</label>
+                    <input type="hidden" id="regHostel" required />
+                    <div id="hostelPills" class="hostel-pills"></div>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="regPassword" placeholder="Password (min 12 chars)" minlength="12" required />
+                    <button type="button" id="toggleRegPw" class="pw-toggle" aria-label="Show password">👁️</button>
+                </div>
+                <button type="submit" class="btn-primary btn-bounce">Create Account 🚀</button>
+            </form>
+
+            <p id="authMessage" class="message"></p>
+        </div>
+    </main>
+
+    <!-- DASHBOARD SECTION -->
+    <main id="dashboardSection" class="container hidden">
+        <div class="welcome-banner">
+            <div>
+                <h2 id="studentGreeting">Hi, Student! 👋</h2>
+                <p id="hostelInfo">Loading your hostel...</p>
+            </div>
+            <button id="refreshBtn" class="btn-secondary" type="button">↻ Refresh Status</button>
+        </div>
+
+        <!-- Animated Reminder Banner -->
+        <div id="reminderBanner" class="reminder-banner hidden">
+            <div class="bell-bounce">🔔</div>
+            <div>
+                <h3>Wash Finished!</h3>
+                <p id="reminderText">Your clothes are ready. Please take them out and mark the machine as empty!</p>
+            </div>
+        </div>
+
+        <!-- Live Status Summary Strip -->
+        <div id="statusStrip" class="status-strip">
+            <div class="stat-pill stat-free">🟢 Free: <span id="countFree">0</span></div>
+            <div class="stat-pill stat-working">🔵 Washing: <span id="countWorking">0</span></div>
+            <div class="stat-pill stat-finished">🔴 Waiting: <span id="countFinished">0</span></div>
+        </div>
+
+        <!-- Quick Filter Buttons -->
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="ALL">All Machines</button>
+            <button type="button" class="filter-btn" data-filter="EMPTY">Free Now</button>
+            <button type="button" class="filter-btn" data-filter="MINE">My Wash</button>
+        </div>
+
+        <!-- Machines Grid (M1 & M2) -->
+        <div id="machinesGrid" class="machines-grid"></div>
+
+        <!-- Interactive Laundry Tip Card -->
+        <div id="tipCard" class="tip-card" title="Click for next tip">
+            <span class="tip-icon">💡</span>
+            <p id="tipText">Tip: Empty your pockets before putting clothes in the machine!</p>
+            <button type="button" id="nextTipBtn" class="btn-outline">Next Tip ↻</button>
+        </div>
+
+    </main>
+
+    <!-- BOOKING MODAL -->
+    <div id="bookModal" class="modal hidden">
+        <div class="card modal-card">
+            <h2 id="bookModalTitle">Book Machine</h2>
+            <form id="bookForm" class="form">
+                <input type="hidden" id="bookMachineId" />
+                <label>Bucket Colour</label>
+                <select id="bookBucketColour" required>
+                    <option value="Red">🔴 Red</option>
+                    <option value="Blue">🔵 Blue</option>
+                    <option value="Yellow">🟡 Yellow</option>
+                    <option value="Green">🟢 Green</option>
+                    <option value="Pink">🩷 Pink</option>
+                    <option value="Purple">🟣 Purple</option>
+                    <option value="Orange">🟠 Orange</option>
+                    <option value="Black">⚫ Black</option>
+                    <option value="White">⚪ White</option>
+                </select>
+
+                <label>Washing Time (minutes remaining on machine)</label>
+                <input type="number" id="bookDuration" min="1" max="180" value="35" required />
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBookBtn" class="btn-outline">Cancel</button>
+                    <button type="submit" class="btn-primary">Start Washing! 🫧</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sudsy Foam Wave Transition -->
+    <div id="foamWave" class="foam-wave hidden" aria-hidden="true"></div>
+
+    <!-- Confetti / Sparkle Burst Layer -->
+    <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+    <!-- Pop-up Toast Notification -->
+    <div id="toast" class="toast hidden" role="status">Copied! ✅</div>
+    
+    <!-- Official-Style App Footer -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <p class="footer-brand">🫧 <strong>WashMate</strong> · NFSU Dharwad Hostel Laundry Tracker</p>
+            <p class="footer-meta">
+                <p class="footer-meta">
+                Version 1.0 &nbsp;|&nbsp; Built by <strong>Navjit Singh</strong> &nbsp;|&nbsp;
+                <a href="#" id="openPrivacyBtn">Privacy Policy</a> &nbsp;|&nbsp;
+                <a href="#" id="openTermsBtn">Terms &amp; Rules</a> &nbsp;|&nbsp;
+                <a href="mailto:navjit.cipher@gmail.com">Contact Support</a>
+            </p>
+            </p>
+            <p class="footer-disclaimer">
+                Student-built campus utility for hostel residents. Please collect clothes promptly and keep machines clean. &copy; 2026 WashMate.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Privacy Policy & Terms Modal -->
+    <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+        <div class="card modal-card info-modal-card">
+            <div class="info-modal-header">
+                <h2 id="infoModalTitle">Privacy Policy</h2>
+                <button type="button" id="closeInfoBtn" class="btn-outline" aria-label="Close">✕</button>
+            </div>
+            <div id="infoModalBody" class="info-modal-body"></div>
+        </div>
+    </div>
+    
+    
+    <script src="app.js"></script>
+</body>
+</html>
